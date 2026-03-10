@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntelliBin</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --custom-orange: #DB835C;
+      --custom-orange-rgb: 219, 131, 92;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix in='SourceGraphic' type='matrix' values='1 0 0 0 0.2  0 1 0 0 0.4  0 0 1 0 0  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,0.5), transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(var(--custom-orange-rgb), 0.4), transparent 60%),
+        radial-gradient(circle at 50% 70%, rgba(var(--custom-orange-rgb), 0.3), transparent 70%),
+        linear-gradient(
+          135deg,
+          #fef3c7 0%,
+          #fed7aa 25%,
+          #fdba74 50%,
+          #DB835C 75%,
+          #DB835C 100%
+        );
+
+      background-size: 128px 128px, cover, cover, cover, cover;
+      background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      color: #1f2937;
+      margin: 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Custom orange glow */
+    .glow-orange {
+      box-shadow: 0 0 18px rgba(var(--custom-orange-rgb), 0.35);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 8px rgba(var(--custom-orange-rgb), 0.5);
+    }
+
+    /* Custom orange utility classes */
+    .bg-custom-orange {
+      background-color: var(--custom-orange);
+    }
+
+    .bg-custom-orange\/10 {
+      background-color: rgba(var(--custom-orange-rgb), 0.1);
+    }
+
+    .bg-custom-orange\/20 {
+      background-color: rgba(var(--custom-orange-rgb), 0.2);
+    }
+
+    .text-custom-orange {
+      color: var(--custom-orange);
+    }
+
+    .text-custom-orange\/80 {
+      color: rgba(var(--custom-orange-rgb), 0.8);
+    }
+
+    .border-custom-orange\/10 {
+      border-color: rgba(var(--custom-orange-rgb), 0.1);
+    }
+
+    .border-custom-orange\/20 {
+      border-color: rgba(var(--custom-orange-rgb), 0.2);
+    }
+
+    .border-custom-orange\/50 {
+      border-color: rgba(var(--custom-orange-rgb), 0.5);
+    }
+
+    .hover\:bg-custom-orange\/20:hover {
+      background-color: rgba(var(--custom-orange-rgb), 0.2);
+    }
+
+    .bg-custom-orange-600 {
+      background-color: rgba(var(--custom-orange-rgb), 0.9);
+    }
+
+    .hover\:bg-custom-orange-500:hover {
+      background-color: rgba(var(--custom-orange-rgb), 0.8);
+    }
+
+    .bg-custom-orange-800\/50 {
+      background-color: rgba(var(--custom-orange-rgb), 0.4);
+    }
+
+    .shadow-custom-orange\/30 {
+      box-shadow: 0 10px 15px -3px rgba(var(--custom-orange-rgb), 0.1), 0 4px 6px -2px rgba(var(--custom-orange-rgb), 0.05);
+    }
+
+    .border-custom-orange-400 {
+      border-color: rgba(var(--custom-orange-rgb), 0.7);
+    }
+
+    .hover\:text-custom-orange:hover {
+      color: var(--custom-orange);
+    }
+
+    /* Subtle pulse animation */
+    @keyframes pulse-orange {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .pulse-orange {
+      animation: pulse-orange 2.2s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Import maps -->
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@^19.2.4",
+      "react/": "https://esm.sh/react@^19.2.4/",
+      "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+      "react-router-dom": "https://esm.sh/react-router-dom@^6.22.0",
+      "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/index.css" />
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

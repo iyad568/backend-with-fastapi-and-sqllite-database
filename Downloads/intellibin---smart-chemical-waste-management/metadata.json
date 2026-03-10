@@ -1,0 +1,8 @@
+
+{
+  "name": "IntelliBin - Smart Chemical Waste Management",
+  "description": "A sophisticated safety application for managing chemical waste bins, preventing hazardous mixtures and monitoring bin sensor data in real-time.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
